@@ -1,0 +1,9 @@
+pydantic-settings
+asyncpg
+sqlalchemy
+alembic
+pgvector
+greenlet
+passlib[argon2]
+email-validator
+python-multipart
