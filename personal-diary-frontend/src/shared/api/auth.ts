@@ -16,11 +16,6 @@ export type RefreshTokenRequest = {
 	refresh_token: string;
 };
 
-export type LogoutResponse = {
-	status: string;
-	message: string;
-};
-
 export const loginApi = async ({ email, password }: LoginRequest): Promise<TokenPairResponse> => {
 	try {
 		const formData = new URLSearchParams();
@@ -42,15 +37,6 @@ export const loginApi = async ({ email, password }: LoginRequest): Promise<Token
 export const refreshTokenApi = async (payload: RefreshTokenRequest): Promise<TokenPairResponse> => {
 	try {
 		const response = await apiClient.post<TokenPairResponse>("/auth/refresh", payload);
-		return response.data;
-	} catch (error) {
-		throw toApiClientError(error);
-	}
-};
-
-export const logoutApi = async (): Promise<LogoutResponse> => {
-	try {
-		const response = await apiClient.post<LogoutResponse>("/auth/logout");
 		return response.data;
 	} catch (error) {
 		throw toApiClientError(error);

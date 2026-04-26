@@ -1,17 +1,15 @@
 import asyncio
-import os
 import uuid
-from typing import AsyncGenerator, Generator
+from collections.abc import AsyncGenerator
 
 import pytest
 import pytest_asyncio
 from alembic import command
 from alembic.config import Config
-from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
+from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
-from sqlalchemy import text
 
 from src.core.config import settings
 from src.core.security import get_password_hash
@@ -27,6 +25,14 @@ TEST_SQLALCHEMY_DATABASE_URI = (
 )
 
 
+def _terminate_connections_query(database_name: str) -> str:
+    return (
+        "SELECT pg_terminate_backend(pid) "
+        "FROM pg_stat_activity "
+        f"WHERE datname = '{database_name}'"
+    )
+
+
 @pytest_asyncio.fixture(loop_scope="session", scope="session", autouse=True)
 async def setup_test_db():
     """
@@ -38,27 +44,27 @@ async def setup_test_db():
         f"postgresql+asyncpg://{settings.POSTGRES_USER}:{settings.POSTGRES_PASSWORD}"
         f"@{settings.POSTGRES_SERVER}:{settings.POSTGRES_PORT}/postgres"
     )
-    
+
     engine = create_async_engine(default_db_uri, echo=False)
-    
+
     async with engine.connect() as conn:
         # Terminate existing connections to the test DB if any
         await conn.execute(
-            text(f"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '{TEST_DB_NAME}'")
+            text(_terminate_connections_query(TEST_DB_NAME))
         )
-        await conn.execute(text("COMMIT")) # End current transaction
-        
+        await conn.execute(text("COMMIT"))  # End current transaction
+
         # Drop and Create DB
         await conn.execute(text(f"DROP DATABASE IF EXISTS {TEST_DB_NAME}"))
         await conn.execute(text(f"CREATE DATABASE {TEST_DB_NAME}"))
-    
+
     await engine.dispose()
 
     # 2. Run Alembic Migrations
     # We need to set the sqlalchemy.url in alembic config to the test DB
     alembic_cfg = Config("alembic.ini")
     alembic_cfg.set_main_option("sqlalchemy.url", TEST_SQLALCHEMY_DATABASE_URI)
-    
+
     await asyncio.to_thread(command.upgrade, alembic_cfg, "head")
 
     yield
@@ -67,7 +73,7 @@ async def setup_test_db():
     engine = create_async_engine(default_db_uri, echo=False)
     async with engine.connect() as conn:
         await conn.execute(
-            text(f"SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '{TEST_DB_NAME}'")
+            text(_terminate_connections_query(TEST_DB_NAME))
         )
         await conn.execute(text("COMMIT"))
         await conn.execute(text(f"DROP DATABASE IF EXISTS {TEST_DB_NAME}"))
@@ -84,9 +90,9 @@ async def db_session() -> AsyncGenerator[AsyncSession, None]:
 
     async with async_session() as session:
         yield session
-        # Standard rollback or close would happen here if we used a transaction-per-test strategy
-        # For now, we yield the session. Since we don't commit in tests usually, rollback happens on exit.
-    
+        # A transaction-per-test setup would typically roll back here.
+        # For now, session cleanup happens when the context manager exits.
+
     await engine.dispose()
 
 
@@ -96,15 +102,16 @@ async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient, None]:
     Create a new FastAPI TestClient that uses the `db_session` fixture
     to override the `get_db` dependency.
     """
+
     async def override_get_db():
         yield db_session
 
     app.dependency_overrides[get_db] = override_get_db
-    
+
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         yield ac
-    
+
     app.dependency_overrides.clear()
 
 

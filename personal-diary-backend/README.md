@@ -34,6 +34,10 @@ The application uses `pydantic-settings` for configuration.
 **Variables**:
 - `ENVIRONMENT`: `local`, `dev`, or `prod`.
 - `DEBUG`: `true` or `false`.
+- `EMBEDDING_PROVIDER`: `local` or `gemini` (defaults to `local` when `ENVIRONMENT=local`, otherwise `gemini`).
+- `LOCAL_EMBEDDING_MODEL_NAME`: local sentence-transformers model name.
+- `LOCAL_EMBEDDING_CACHE_DIR`: local folder used to cache embedding models.
+- `GEMINI_API_KEY`: required only when using the `gemini` embedding provider.
 
 ## Database Migrations
 

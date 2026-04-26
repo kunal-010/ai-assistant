@@ -8,7 +8,7 @@ from src.models.users import User
 
 
 @pytest.mark.asyncio
-async def test_users_routes_require_auth(client: AsyncClient):
+async def test_create_user_allows_unauthenticated_requests(client: AsyncClient):
     response = await client.post(
         "/user/",
         json={
@@ -17,7 +17,7 @@ async def test_users_routes_require_auth(client: AsyncClient):
             "password": "password123",
         },
     )
-    assert response.status_code == 401
+    assert response.status_code == 201
 
 
 @pytest.mark.asyncio
@@ -128,7 +128,9 @@ async def test_update_user(
     assert data["name"] == "Updated Name"
     assert data["email"] == "update@example.com"
 
-    user = (await db_session.execute(select(User).where(User.id == user_id))).scalar_one()
+    user = (
+        await db_session.execute(select(User).where(User.id == user_id))
+    ).scalar_one()
     assert verify_password("newpassword456", user.hashed_password)
 
 

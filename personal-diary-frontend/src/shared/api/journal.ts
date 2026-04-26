@@ -47,9 +47,45 @@ export const upsertJournalEntryApi = async (
 	entry: JournalEntryCreate,
 ): Promise<JournalEntryResponse> => {
 	try {
-		const response = await apiClient.post<JournalEntryResponse>(
-			"/journal-entry/",
-			entry,
+		const response = await apiClient.post<JournalEntryResponse>("/journal-entry/", entry);
+		return response.data;
+	} catch (error) {
+		throw toApiClientError(error);
+	}
+};
+
+export interface SearchJournalEntriesRequest {
+	query: string;
+}
+
+export const searchJournalEntriesApi = async (
+	params: SearchJournalEntriesRequest,
+): Promise<JournalEntryListResponse> => {
+	try {
+		const response = await apiClient.get<JournalEntryListResponse>("/journal-entry/search", {
+			params,
+		});
+		return response.data;
+	} catch (error) {
+		throw toApiClientError(error);
+	}
+};
+
+export interface SimilarJournalEntriesRequest {
+	entryId: string;
+	maxPageSize?: number;
+}
+
+export const getSimilarJournalEntriesApi = async ({
+	entryId,
+	maxPageSize = 10,
+}: SimilarJournalEntriesRequest): Promise<JournalEntryListResponse> => {
+	try {
+		const response = await apiClient.get<JournalEntryListResponse>(
+			`/journal-entry/${entryId}/similar`,
+			{
+				params: { maxPageSize },
+			},
 		);
 		return response.data;
 	} catch (error) {

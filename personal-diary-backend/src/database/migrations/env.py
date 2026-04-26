@@ -29,7 +29,7 @@ target_metadata = Base.metadata
 # Override sqlalchemy.url only if using the default placeholder value.
 # This allows tests to pass a different URL in the config
 if config.get_main_option("sqlalchemy.url") == "driver://user:pass@localhost/dbname":
-    config.set_main_option("sqlalchemy.url", settings.SQLALCHEMY_DATABASE_URI)
+    config.set_main_option("sqlalchemy.url", settings.sqlalchemy_database_uri)
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:

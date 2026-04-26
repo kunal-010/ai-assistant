@@ -1,7 +1,19 @@
 import enum
 import uuid
 
-from sqlalchemy import Column, Date, DateTime, Enum, ForeignKey, Index, Text, text
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import (
+    Boolean,
+    Column,
+    Date,
+    DateTime,
+    Enum,
+    ForeignKey,
+    Index,
+    String,
+    Text,
+    text,
+)
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.sql import func
 
@@ -27,6 +39,10 @@ class JournalEntry(Base):
         index=True,
     )
     content = Column(Text, nullable=False)
+    content_hash = Column(String(64), nullable=True)
+    last_embedded_hash = Column(String(64), nullable=True)
+    needs_embedding = Column(Boolean, nullable=False, server_default=text("true"))
+    embedding = Column(Vector(1536), nullable=True)
     category = Column(
         Enum(
             JournalCategory,
