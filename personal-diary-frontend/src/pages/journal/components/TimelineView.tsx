@@ -1,11 +1,21 @@
 import { SparklesIcon } from "lucide-react";
-import { motion } from "framer-motion";
-import { useJournalEntries } from "../../../shared/hooks/api/journal";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { useJournalEntries, useSearchJournalEntries } from "../../../shared/hooks/api/journal";
 import { TimelineEntryCard } from "./TimelineEntryCard";
+import { JournalSearchBar } from "./JournalSearchBar";
 
 export function TimelineView() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const isSearching = searchQuery.length > 0;
+
   const { entries, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } =
     useJournalEntries({ activeTab: "All", maxPageSize: 20 });
+
+  const { entries: searchResults, isFetching: isSearchFetching } =
+    useSearchJournalEntries(searchQuery);
+
+  const displayEntries = isSearching ? searchResults : entries;
 
   return (
     <motion.div
@@ -25,29 +35,43 @@ export function TimelineView() {
         </p>
       </div>
 
-      <div className="relative pl-4 sm:pl-8 py-4 space-y-8">
-        {!isLoading && entries.length > 0 && (
+      <JournalSearchBar
+        onQueryChange={setSearchQuery}
+        isFetching={isSearchFetching}
+        resultCount={searchResults.length}
+        searchQuery={searchQuery}
+      />
+
+      <div className="relative pl-4 sm:pl-8 py-4 space-y-8 mt-4">
+        {!isLoading && !isSearchFetching && displayEntries.length > 0 && (
           <div className="absolute left-[27px] sm:left-[43px] top-6 bottom-6 w-px bg-border/50" />
         )}
 
-        {isLoading ? (
+        {isLoading && !isSearching ? (
           <div className="text-center py-12 text-muted-foreground italic animate-pulse">
             Loading thoughts...
           </div>
+        ) : isSearchFetching ? (
+          <div className="text-center py-12 text-muted-foreground italic animate-pulse">
+            Searching semantically...
+          </div>
         ) : (
           <>
-            {entries.map((entry, index) => (
-              <TimelineEntryCard key={entry.id} entry={entry} index={index} />
-            ))}
+            <AnimatePresence mode="popLayout">
+              {displayEntries.map((entry, index) => (
+                <TimelineEntryCard key={entry.id} entry={entry} index={index} />
+              ))}
+            </AnimatePresence>
 
-            {entries.length === 0 && (
+            {displayEntries.length === 0 && (
               <div className="text-center py-12 text-muted-foreground italic">
-                No entries found. Start writing in a category to see your
-                timeline.
+                {isSearching
+                  ? "No entries match your search. Try different keywords."
+                  : "No entries found. Start writing in a category to see your timeline."}
               </div>
             )}
 
-            {hasNextPage && (
+            {!isSearching && hasNextPage && (
               <div className="pl-10 sm:pl-14">
                 <button
                   type="button"

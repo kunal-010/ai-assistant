@@ -1,8 +1,9 @@
-from typing import Any, Dict, Optional
+from typing import Any
 
 from fastapi import status
 
-class AppException(Exception):
+
+class AppError(Exception):
     """Base exception for application specific errors."""
 
     def __init__(
@@ -10,7 +11,7 @@ class AppException(Exception):
         message: str,
         status_code: int = status.HTTP_500_INTERNAL_SERVER_ERROR,
         error_code: str = "INTERNAL_ERROR",
-        details: Optional[Dict[str, Any]] = None,
+        details: dict[str, Any] | None = None,
     ):
         super().__init__(message)
         self.message = message
@@ -19,11 +20,11 @@ class AppException(Exception):
         self.details = details or {}
 
 
-class NotFoundException(AppException):
+class NotFoundError(AppError):
     def __init__(
         self,
         message: str = "Resource not found",
-        details: Optional[Dict[str, Any]] = None,
+        details: dict[str, Any] | None = None,
     ):
         super().__init__(
             message=message,
@@ -33,11 +34,11 @@ class NotFoundException(AppException):
         )
 
 
-class PermissionDeniedException(AppException):
+class PermissionDeniedError(AppError):
     def __init__(
         self,
         message: str = "Permission denied",
-        details: Optional[Dict[str, Any]] = None,
+        details: dict[str, Any] | None = None,
     ):
         super().__init__(
             message=message,
@@ -47,11 +48,11 @@ class PermissionDeniedException(AppException):
         )
 
 
-class ValidationException(AppException):
+class ValidationError(AppError):
     def __init__(
         self,
         message: str = "Validation failed",
-        details: Optional[Dict[str, Any]] = None,
+        details: dict[str, Any] | None = None,
     ):
         super().__init__(
             message=message,
@@ -61,11 +62,11 @@ class ValidationException(AppException):
         )
 
 
-class AuthenticationException(AppException):
+class AuthenticationError(AppError):
     def __init__(
         self,
         message: str = "Authentication failed",
-        details: Optional[Dict[str, Any]] = None,
+        details: dict[str, Any] | None = None,
     ):
         super().__init__(
             message=message,
@@ -75,11 +76,11 @@ class AuthenticationException(AppException):
         )
 
 
-class ServiceUnavailableException(AppException):
+class ServiceUnavailableError(AppError):
     def __init__(
         self,
         message: str = "Service unavailable",
-        details: Optional[Dict[str, Any]] = None,
+        details: dict[str, Any] | None = None,
     ):
         super().__init__(
             message=message,
@@ -87,3 +88,10 @@ class ServiceUnavailableException(AppException):
             error_code="SERVICE_UNAVAILABLE",
             details=details,
         )
+
+
+NotFoundException = NotFoundError
+PermissionDeniedException = PermissionDeniedError
+ValidationException = ValidationError
+AuthenticationException = AuthenticationError
+ServiceUnavailableException = ServiceUnavailableError

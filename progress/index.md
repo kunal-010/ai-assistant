@@ -13,7 +13,9 @@ Below is the directory of all project phases. Each phase represents a significan
 | Phase | Status | Title | Description | Link |
 | :--- | :--- | :--- | :--- | :--- |
 | **Phase 0** | ✅ Completed | Foundation & Core Journaling | API setup, authentication, and auto-saving journal entries. | [View Phase 0](./phase-0.md) |
-| **Phase 1** | 🚧 Upcoming | TBD | Next set of planned features or architectural improvements. | N/A |
+| **Phase 1** | ✅ Completed | Background Workers & Embeddings | Async workers and vector database integration. | N/A |
+| **Phase 2** | ✅ Completed | Semantic Search & Similarity | Search thoughts and find similar thoughts with evaluate functions. | [View Phase 2](./phase-2.md) |
+| **Phase 3** | 🚧 Upcoming | TBD | Next set of planned features or architectural improvements. | N/A |
 
 ---
 *Note: This tracker is meant to be a living document. We will add new phases as the project evolves.*

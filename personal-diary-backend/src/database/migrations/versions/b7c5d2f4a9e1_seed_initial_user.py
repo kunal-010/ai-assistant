@@ -6,17 +6,16 @@ Create Date: 2026-02-18 02:20:00.000000
 
 """
 
-from typing import Sequence, Union
+from collections.abc import Sequence
 
-from alembic import op
 import sqlalchemy as sa
-
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = "b7c5d2f4a9e1"
-down_revision: Union[str, Sequence[str], None] = "4d3bff476b8a"
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = "4d3bff476b8a"
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 SEED_USER_EMAIL = "owner@personaldiary.local"

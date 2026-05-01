@@ -1,0 +1,639 @@
+[
+  {
+    "date": "2026-02-19",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Woke up before the alarm and still felt strangely heavy. Made eggs and toast instead of skipping breakfast, then walked to the gym even though I kept bargaining with myself. The workout was average, but leaving the house early made the rest of the day feel less messy."
+      },
+      {
+        "category": "work",
+        "text": "Spent the morning reading through the journal search code and noticed how much of the logic lived in my head instead of in clear helpers. I cleaned up a few names, wrote down questions for the team, and ended the day less confused than I started."
+      },
+      {
+        "category": "finance",
+        "text": "Updated the expense sheet after ignoring it for a week and felt a small punch of guilt seeing snack orders, cab rides, and random subscriptions together. It is not a disaster, but it is enough evidence that small lazy choices have a real cost."
+      },
+      {
+        "category": "other",
+        "text": "Called home after dinner and tried not to sound too tired. Mom asked about food first, work second, and sleep third, which is probably the correct order. The call made the apartment feel a little less empty for the rest of the night."
+      },
+      {
+        "category": "ideas",
+        "text": "Started thinking about a weekend food map for myself: places that are healthy enough, affordable enough, and not depressing to eat from when I am too tired to cook. It sounds small, but it would solve a real recurring problem better than another strict diet plan."
+      }
+    ]
+  },
+  {
+    "date": "2026-02-20",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Had a restless night and carried that irritation into the morning. I still packed lunch, which felt like a tiny win, but I snapped at myself over every small delay. Gym was mostly stretching and machines, not heroic, but at least I did not disappear into the couch."
+      },
+      {
+        "category": "work",
+        "text": "A staging bug wasted almost three hours because the logs were noisy and I kept chasing the wrong branch of the problem. I was annoyed, then embarrassed, then finally relieved when the issue turned out to be a stale migration on one environment."
+      },
+      {
+        "category": "ideas",
+        "text": "Thought about adding a private friction score to diary entries, not as a visible metric but as a way to find days where everything felt harder than it looked. Search could surface patterns like bad sleep, missed meals, or stressful deploys without me manually tagging them."
+      },
+      {
+        "category": "other",
+        "text": "Met a friend for tea and admitted I have been feeling behind even when things are objectively moving. Saying it out loud helped more than expected. I came back with no big solution, just a quieter head and slightly more patience."
+      },
+      {
+        "category": "finance",
+        "text": "Looked up prices for a short weekend trip and immediately felt the tug-of-war between wanting a break and wanting to save aggressively. I do not need a fancy vacation, but I probably do need some kind of planned escape before burnout becomes expensive in other ways."
+      }
+    ]
+  },
+  {
+    "date": "2026-02-21",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Saturday started slow and I let it stay slow for once. Cooked dal, rice, and paneer instead of turning the weekend into delivery day. Later I trained legs and felt completely humbled, but in a satisfying way, like the body is finally waking up again."
+      },
+      {
+        "category": "finance",
+        "text": "Bought groceries in bulk and had that familiar moment where the bill looked high until I compared it with the cost of four random food orders. The better choice still feels expensive in the moment, so I need to judge spending by the week, not the checkout screen."
+      },
+      {
+        "category": "ideas",
+        "text": "Wrote down an idea for a weekly diary digest that separates facts from feelings. It could say what happened, what kept repeating, and what changed, without pretending to be a therapist. The tone would matter more than the feature itself."
+      },
+      {
+        "category": "other",
+        "text": "Cleaned the kitchen properly after postponing it for too long. It is stupid how much a clear counter changes my mood. I played old indie music while cleaning and ended up feeling nostalgic but not sad."
+      },
+      {
+        "category": "work",
+        "text": "Kept work light today but replied to a teammate who was blocked on a confusing error message. It felt good to help without turning the whole Saturday into a workday. I am trying to learn the boundary between being dependable and being constantly available."
+      }
+    ]
+  },
+  {
+    "date": "2026-02-22",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Slept in and woke up guilty, then decided not to punish myself for needing rest. Went for a long walk in the evening and kept food simple. The day was not ambitious, but it was steady, and I think I needed steady more than impressive."
+      },
+      {
+        "category": "work",
+        "text": "Did a small Sunday planning pass for the search work because Monday mornings get chaotic fast. I listed the unknowns around ranking, filters, and embeddings, then stopped before turning planning into fake productivity."
+      },
+      {
+        "category": "finance",
+        "text": "Checked the upcoming rent and credit card dates so they stop floating in the back of my head. Nothing urgent, but I dislike the low-grade anxiety of not knowing. A ten-minute review made the month feel more manageable."
+      },
+      {
+        "category": "other",
+        "text": "Watched a film without checking Slack and felt oddly proud of that. My attention span has become too negotiable lately. I want more evenings where I do one thing fully instead of half-working and half-resting badly."
+      },
+      {
+        "category": "ideas",
+        "text": "Had an idea for a simple recipe rotation inside the diary: not calorie tracking, just meals that made me feel good afterward. If I could search for lunches that did not cause the afternoon crash, it would be more useful than another generic meal plan."
+      }
+    ]
+  },
+  {
+    "date": "2026-02-23",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Monday hit harder than expected. I woke up with a tight chest and kept imagining the whole week going wrong before it even began. Breakfast helped, gym helped more, and by night the anxiety had become ordinary tiredness instead of a full storm."
+      },
+      {
+        "category": "work",
+        "text": "Had a tense product discussion where everyone wanted better search but we were mixing three different definitions of better. I felt my patience thinning, then forced myself to write examples on the doc. The examples made the conversation much less circular."
+      },
+      {
+        "category": "ideas",
+        "text": "Maybe the search page should show why a result matched: phrase overlap, semantic similarity, date context, or repeated theme. It would make the system feel less magical and more trustworthy, especially when results are emotionally sensitive."
+      },
+      {
+        "category": "other",
+        "text": "Sent a voice note to a friend instead of typing a neat version of how I felt. It came out messy, but honest. I am realizing I filter myself too much even with people who are already safe."
+      },
+      {
+        "category": "finance",
+        "text": "Made a rough travel budget for a possible Goa weekend and realized the train-versus-flight decision changes the whole mood of the plan. I want the trip to feel like recovery, not like a financial hangover I have to justify afterward."
+      }
+    ]
+  },
+  {
+    "date": "2026-02-24",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "The day started with a headache and the temptation to declare everything ruined. I drank water, ate something bland, and delayed gym until evening. Somehow that worked. Not a high-energy day, but I handled it without making it worse."
+      },
+      {
+        "category": "work",
+        "text": "Spent most of the afternoon tracing a weird pagination result where older entries appeared above newer ones after filtering. The bug was not glamorous, but fixing it made the timeline feel sane again. These tiny details are what make trust."
+      },
+      {
+        "category": "finance",
+        "text": "Cancelled a subscription I barely use and felt annoyed that I had let it run for months. It is not a huge amount, but the carelessness bothered me. I want my money habits to look less like neglect and more like intention."
+      },
+      {
+        "category": "ideas",
+        "text": "Thought about a mode where the diary asks one useful follow-up question after an entry, but only when the writing feels unfinished. The danger is making it annoying. The best version would feel like a thoughtful nudge, not an app trying to be clever."
+      },
+      {
+        "category": "other",
+        "text": "Tried a new dosa place near the apartment after work and it was better than expected. I sat there alone, watched people come in with families, and felt a mix of comfort and homesickness. Food has a way of making the city feel both strange and familiar."
+      }
+    ]
+  },
+  {
+    "date": "2026-02-25",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Felt sharper today after two decent nights of sleep. Lifted a little heavier and did not need to drag myself through every set. Lunch was boring in the best way: rice, curd, dal, and fruit. The boring routine is slowly becoming a relief."
+      },
+      {
+        "category": "work",
+        "text": "Paired with the frontend today and finally saw how clunky the API response feels from the UI side. I had been judging the backend in isolation. Seeing the loading states and edge cases made the next set of fixes obvious."
+      },
+      {
+        "category": "finance",
+        "text": "Moved a small amount into savings before doing anything else with the salary buffer. It was not dramatic, but it changed the feeling of the month. I want savings to happen before negotiation, not after I see what is left."
+      },
+      {
+        "category": "other",
+        "text": "The evening commute was crowded and irritating, but I noticed I was less reactive than last week. Maybe the sleep and food changes are doing more for my mood than I expected. I reached home tired, not furious."
+      },
+      {
+        "category": "ideas",
+        "text": "Thought about a packing checklist that learns from diary entries before trips: medicines I forgot, snacks that helped, clothes I overpacked, and expenses that surprised me. It would be a practical memory tool, not a productivity feature pretending to be deep."
+      }
+    ]
+  },
+  {
+    "date": "2026-02-26",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "I woke up low for no clear reason and kept looking for an explanation like it would fix the feeling. Work got done, gym got skipped, and dinner was still decent. Calling the day mixed feels more honest than calling it a failure."
+      },
+      {
+        "category": "work",
+        "text": "Reviewed a pull request that looked simple but hid a risky assumption around timezone conversion. I left a careful comment because I did not want to sound dramatic. Later the author found the same issue in testing, which made me trust my instincts a little more."
+      },
+      {
+        "category": "ideas",
+        "text": "There could be a useful view that compares what I planned in the morning with what I actually wrote at night. Not to shame the difference, just to understand where days drift. The mismatch might be more valuable than the plan itself."
+      },
+      {
+        "category": "other",
+        "text": "Bought a cheap notebook from the stationery shop downstairs. I do not need another system, but writing by hand sometimes slows my thoughts enough to make them usable. The first page just says: do fewer things properly."
+      },
+      {
+        "category": "finance",
+        "text": "Compared the cost of cooking at home with the supposedly cheap office cafeteria meals and realized the difference is not only money. Home food makes me feel steadier, but cafeteria food saves time on heavy workdays. The budget has to account for energy too."
+      }
+    ]
+  },
+  {
+    "date": "2026-02-27",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Today had that restless edge where I kept switching tasks and pretending it was momentum. The gym session helped discharge some of it, especially rowing at the end. Food was fine, sleep is the real thing I need to protect tonight."
+      },
+      {
+        "category": "work",
+        "text": "A production metric dipped for twenty minutes and everyone got tense. It recovered before we found a clean cause, which is almost worse because it leaves doubt behind. I wrote down the gaps in observability instead of just feeling annoyed."
+      },
+      {
+        "category": "finance",
+        "text": "Almost bought new headphones because I was stressed and wanted the small thrill of deciding something. Closed the tab after ten minutes. The urge passed, which is a useful reminder that not every want deserves a checkout page."
+      },
+      {
+        "category": "other",
+        "text": "Had dinner with two friends and laughed harder than I have all week. Nothing deep happened, but the lightness mattered. I came home realizing I had been treating social plans like optional maintenance instead of actual fuel."
+      },
+      {
+        "category": "ideas",
+        "text": "Wrote down a rough idea for searching the diary by body signals instead of labels: stomach felt heavy, slept badly, headache, sore legs, restless chest. Those phrases are closer to how I actually write than neat tags like health or anxiety."
+      }
+    ]
+  },
+  {
+    "date": "2026-02-28",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Last day of the month felt reflective in a quiet way. I trained in the morning, cooked properly, and reviewed the month without turning it into a performance report. There were missed days, but there was also a lot more consistency than January."
+      },
+      {
+        "category": "finance",
+        "text": "Closed the February spending sheet and saw the pattern clearly: healthy groceries went up, takeout went down, and random online spending still needs work. I am not magically disciplined, but the numbers are finally showing the habits I claim to want."
+      },
+      {
+        "category": "ideas",
+        "text": "A monthly rewind feature would be useful if it sounded like a thoughtful friend, not a corporate dashboard. It should pull out repeated themes, surprising changes, and a few honest questions for next month."
+      },
+      {
+        "category": "other",
+        "text": "Spent the evening rearranging the desk and deleting old screenshots from my laptop. It felt like clearing mental static. Small resets do not solve life, but they make it easier to start again without drama."
+      },
+      {
+        "category": "work",
+        "text": "Handled one small production question in the morning and then deliberately closed the laptop. The useful part was not the fix, it was noticing that I could contribute without giving the entire day away. That boundary still feels new."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-01",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Started March with more optimism than usual. Went to the gym early, bought vegetables, and resisted the urge to over-plan the whole month. I only wrote three priorities: eat simply, sleep earlier, and make search actually useful."
+      },
+      {
+        "category": "work",
+        "text": "Looked at the search backlog with fresh eyes and noticed we had mixed user problems with implementation tasks. I separated them into what users feel, what the API should return, and what the embedding layer needs to support."
+      },
+      {
+        "category": "ideas",
+        "text": "Thought about a diary search that answers with time periods instead of single entries. If I ask about burnout, maybe it should show the week where sleep, spending, and work frustration all moved together."
+      },
+      {
+        "category": "other",
+        "text": "Took a late evening walk and noticed a street vendor setting up the same way he does every night. It made me feel oddly grounded. Some routines are quiet and external, but they still help the city feel familiar."
+      },
+      {
+        "category": "finance",
+        "text": "Started a small vacation fund line in the budget instead of treating travel as a sudden emergency. Even if I only add a little every month, it changes the feeling from reckless spending to something I am allowed to look forward to."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-02",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Monday was productive but not peaceful. I got the workout done, ate well, and still carried a knot in my stomach most of the day. It is strange how the outside checklist can look clean while the inside feels noisy."
+      },
+      {
+        "category": "work",
+        "text": "Spent hours comparing semantic results for similar journal queries. Some matches felt technically correct but emotionally wrong, which is a harder problem. Search for personal data needs nuance, not just cosine distance and a nice response shape."
+      },
+      {
+        "category": "finance",
+        "text": "Paid rent and felt the usual dip seeing the account balance drop. I reminded myself this is planned, not a surprise, but the emotional reaction still happens. Budgeting is partly math and partly learning not to panic at expected events."
+      },
+      {
+        "category": "ideas",
+        "text": "Maybe the app should let users mark a result as emotionally relevant even if the words are different. That feedback could help tune search for personal language, where the same feeling shows up as gym, sleep, money, or work stress."
+      },
+      {
+        "category": "other",
+        "text": "Cooked lemon rice at night because I wanted something familiar and low effort. It came out slightly too salty, but still felt comforting. I ate slowly, cleaned the pan immediately, and felt weirdly proud of not turning a tired evening into another order."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-03",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Woke up angry for no good reason and had to move carefully through the morning. I nearly skipped breakfast, nearly skipped gym, and nearly sent a sharper message than needed. The day improved only after I slowed down and stopped feeding the mood."
+      },
+      {
+        "category": "work",
+        "text": "A design change landed late and broke an assumption in the entry editor flow. I was irritated because it felt avoidable, but after talking it through I realized the requirement was valid. The process was messy, not malicious."
+      },
+      {
+        "category": "finance",
+        "text": "Noticed I spend more when I feel ignored or blocked at work, which is uncomfortable to admit. The transaction list is basically a mood log with prices attached. I need a better way to decompress than ordering something I barely want."
+      },
+      {
+        "category": "other",
+        "text": "I almost cancelled a call with a friend because I felt unpleasant and did not want to perform normal. Ended up taking the call anyway and said exactly that. He laughed, then we talked normally, and it helped."
+      },
+      {
+        "category": "ideas",
+        "text": "Noted an idea for a mood-aware grocery list that suggests simple fallback meals when I am low or angry. On those days I do not need inspiration, I need two reliable options that stop me from making the same expensive and unhealthy choice."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-04",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Better day. Slept seven hours, cooked breakfast, and got a solid pull session in before work. I felt less dramatic about everything, which is usually a sign my body needed basics more than my brain needed conclusions."
+      },
+      {
+        "category": "work",
+        "text": "Implemented a cleaner batching path for embeddings and wrote notes on where it still feels fragile. The satisfying part was not the code itself, but seeing the worker spend less time waiting around for no reason."
+      },
+      {
+        "category": "ideas",
+        "text": "An internal debug view for embeddings would save so much guessing: query text, nearest entries, distances, category, date, and whether the match felt useful. It does not need to be pretty; it needs to make weird results explainable."
+      },
+      {
+        "category": "other",
+        "text": "Stopped by a tiny cafe after work and sat alone without opening the laptop. It felt uncomfortable for five minutes and then genuinely nice. I forget that rest can have an awkward warm-up period too."
+      },
+      {
+        "category": "finance",
+        "text": "Logged the cafe expense without judging it because it actually gave me a quiet reset, unlike the random snacks I buy while irritated. I want the budget to distinguish between careless spending and small things that genuinely improve the day."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-05",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Had one of those low, flat days where nothing was exactly wrong but everything felt slightly pointless. I still ate properly and went for a walk instead of forcing a heavy workout. That felt like the kindest useful choice."
+      },
+      {
+        "category": "work",
+        "text": "Reviewed user-facing copy for empty search results and realized the current message sounds too final. If someone searches their diary and gets nothing, the app should feel helpful, not like it is shrugging at them."
+      },
+      {
+        "category": "finance",
+        "text": "Resisted buying a course I found at midnight. The topic is interesting, but I know the pattern: anxious brain searches for a purchase that feels like progress. I added it to a thirty-day wait list instead."
+      },
+      {
+        "category": "ideas",
+        "text": "A gentle prompt library could be useful if it reacted to repeated themes, not random motivation quotes. If I keep writing about food guilt, it should ask a practical question about planning, not tell me to believe in myself."
+      },
+      {
+        "category": "other",
+        "text": "Browsed possible vacation stays for half an hour and noticed I kept picking places with balconies, quiet streets, and breakfast included. Apparently what I want is not adventure right now; I want silence, good coffee, and a room where nobody needs anything from me."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-06",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Energy came back a bit today. Gym felt good, especially after yesterday’s lighter day, and lunch did not make me sleepy. I am starting to notice that routine works best when it has some flexibility instead of turning into another source of pressure."
+      },
+      {
+        "category": "work",
+        "text": "Demoed the improved search flow internally and got useful pushback about ranking, snippets, and date filters. I felt defensive for a minute, then saw that the feedback was pointing at real user confusion, not attacking the work."
+      },
+      {
+        "category": "finance",
+        "text": "Did a quick Friday check before the weekend because that is where spending usually gets loose. Set aside a small social budget and decided in advance that late-night delivery does not get to pretend it is a personality trait."
+      },
+      {
+        "category": "other",
+        "text": "Went out for dinner with friends and kept it simple. I did not track everything perfectly, but I also did not spiral. It felt good to be a normal person for a few hours instead of treating every choice like a test."
+      },
+      {
+        "category": "ideas",
+        "text": "Thought about building a search filter for places and people mentioned in entries. Queries like dinner with friends, called home, cafe alone, or trip planning would become much easier if the app understood social context, not just abstract themes."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-07",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Saturday was full but not rushed. I trained in the morning, bought fruit, did laundry, and took a nap without guilt. The apartment felt calmer by evening, and so did I. These ordinary maintenance days are starting to feel important."
+      },
+      {
+        "category": "work",
+        "text": "Spent a short block cleaning up comments and TODOs around the search service. I stopped before sliding into a full workday because I know how easily weekend cleanup turns into avoiding rest while pretending to be responsible."
+      },
+      {
+        "category": "ideas",
+        "text": "Thought about a life-events timeline that groups diary entries by themes like health, money, family, and work stress. Semantic search is useful, but sometimes browsing a pattern visually might reveal more than typing the perfect query."
+      },
+      {
+        "category": "other",
+        "text": "Finally booked the haircut I kept postponing. It is a tiny thing, but looking a little more put together affects how I carry myself. I wish I did not care, but I do, and that is fine."
+      },
+      {
+        "category": "finance",
+        "text": "Set a rough spending cap for the weekend before heading out, mostly to avoid the classic chain of haircut, coffee, random shopping, and dinner becoming one vague expense cloud. Planning it made the day feel freer, not stricter."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-08",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Woke up feeling groggy but still managed to stick to the plan. Breakfast was oats again, still adjusting to the taste. Work felt slow and I struggled to focus during meetings. Forced myself to hit the gym anyway, and surprisingly felt slightly better after it. Not a perfect day but at least I didn’t completely derail."
+      },
+      {
+        "category": "work",
+        "text": "Spent most of the day trying to debug the similarity search issue. Even after adjusting thresholds and weights, results were inconsistent. It’s frustrating because the logic seems correct on paper but fails in real use cases. Need to rethink approach rather than patching symptoms."
+      },
+      {
+        "category": "finance",
+        "text": "Checked recent expenses and noticed I’ve been ordering food more than expected, especially on low-energy days. This is directly affecting both health goals and savings. Need to set stricter limits or find easier healthy meal alternatives."
+      }
+    ]
+  },
+
+  {
+    "date": "2026-03-09",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Energy levels were slightly better today. Felt more in control of my routine. Gym session was decent, pushed a little heavier than usual. Evening slump still hit but not as hard. Feels like small improvements are happening slowly."
+      },
+      {
+        "category": "ideas",
+        "text": "Thinking about building a smarter memory search system that doesn’t overly favor recent entries. Maybe combine semantic similarity with contextual weighting like importance or emotional intensity. Could make journaling apps much more meaningful."
+      },
+      {
+        "category": "work",
+        "text": "Had a short discussion with the team about improving search accuracy. Everyone agrees it’s a problem but no one has a strong direction yet. Might take initiative and prototype something independently."
+      }
+    ]
+  },
+
+  {
+    "date": "2026-03-10",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Felt mentally drained today. Even basic tasks felt overwhelming. Skipped gym and ended up feeling worse about it later. Spent too much time on my phone without even enjoying it. Need to break this cycle before it becomes a pattern."
+      },
+      {
+        "category": "other",
+        "text": "Had a random moment where I missed home a lot. Thought about calling mom but delayed it. Not sure why I keep postponing things that actually matter emotionally."
+      },
+      {
+        "category": "finance",
+        "text": "Ended up ordering food again despite planning not to. Realized emotional state is directly linked to spending habits. Need a better coping mechanism instead of defaulting to convenience."
+      }
+    ]
+  },
+
+  {
+    "date": "2026-03-11",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Got back on track today. Forced myself to wake up early and stick to routine. Gym was tough but satisfying. Felt like I regained some control after yesterday’s slump. Still not fully stable but moving in the right direction."
+      },
+      {
+        "category": "work",
+        "text": "Tried combining keyword search with embeddings as fallback. Results improved slightly but still inconsistent in edge cases. Need to test more real-world scenarios instead of synthetic ones."
+      },
+      {
+        "category": "ideas",
+        "text": "Maybe diary entries should also store metadata like mood, tags, and intensity. That could improve retrieval quality instead of relying purely on embeddings."
+      }
+    ]
+  },
+
+  {
+    "date": "2026-03-12",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Felt unusually motivated today. Meals were on point and gym session felt strong. Tried mixing protein powder with oats which made it slightly better. Feels like I’m finally adapting to the routine."
+      },
+      {
+        "category": "work",
+        "text": "Focused deeply today and made noticeable progress. When I’m in flow, things feel much easier. The challenge is getting into that state consistently without needing the perfect mood, perfect music, or a completely silent Slack."
+      },
+      {
+        "category": "finance",
+        "text": "Looked into basic investment options but felt overwhelmed. Too many choices and not enough clarity. Need to simplify and just start somewhere instead of reading one more comparison thread and ending the night with no decision."
+      }
+    ]
+  },
+
+  {
+    "date": "2026-03-13",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Started the day well but crashed hard in the afternoon. Felt sleepy after lunch and couldn’t regain focus. This afternoon dip is becoming a consistent issue that I need to solve."
+      },
+      {
+        "category": "work",
+        "text": "Had a long conversation about product direction. Feels like there’s a lack of clarity from leadership. I’m stepping up more but unsure how far I should go without formal responsibility."
+      },
+      {
+        "category": "other",
+        "text": "Feeling slightly frustrated with how things are progressing in general. Not sure if it’s impatience or genuine concern, but the feeling kept sitting in my chest all evening. I need to separate real signals from the noise of being tired."
+      }
+    ]
+  },
+
+  {
+    "date": "2026-03-14",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Weekend but still woke up early. Went for a walk instead of gym. Felt calm just observing surroundings. Realized I’ve been overthinking progress and comparing myself too much."
+      },
+      {
+        "category": "ideas",
+        "text": "What if AI could analyze long-term behavioral patterns from diary entries and suggest actionable insights? Could be a powerful self-improvement tool if it stays specific, gentle, and grounded in actual examples rather than generic advice."
+      },
+      {
+        "category": "other",
+        "text": "Finally spoke to mom today. Felt grounding. Sometimes I forget how much these small connections matter, especially when work makes everything feel urgent. Hearing normal family updates helped me stop treating the whole day like a problem to solve."
+      }
+    ]
+  },
+
+  {
+    "date": "2026-03-15",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Lazy Sunday overall. Ate slightly unhealthy but didn’t go overboard. Feeling a bit guilty but also reminding myself that balance is important. One imperfect meal does not erase the week, and I need to stop turning small choices into moral drama."
+      },
+      {
+        "category": "finance",
+        "text": "Tracked weekly spending. It’s higher than expected. Need to reduce impulse decisions, especially the tiny purchases I justify as harmless in the moment. Seeing them together made the pattern harder to ignore."
+      },
+      {
+        "category": "ideas",
+        "text": "Maybe build a habit tracker integrated with diary entries so patterns become more visible. It should feel like a reflection tool, not another checklist that makes missed days feel heavier than they need to."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-16",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Back to routine. Felt resistance but still showed up. Gym wasn’t great but consistency matters more than performance right now. I am trying to build the identity of someone who returns after messy days instead of waiting to feel fully reset."
+      },
+      {
+        "category": "work",
+        "text": "Worked on optimizing embedding generation. Current pipeline is inefficient and needs batching, but the shape of the fix is getting clearer. I need to measure the slow parts properly instead of guessing from vibes."
+      },
+      {
+        "category": "ideas",
+        "text": "Thinking about building a small internal tool to visualize similarity scores and debug better. Seeing the query, matched entries, categories, and distances together would make weird search behavior much easier to reason about."
+      }
+    ]
+  },
+  {
+    "date": "2026-03-17",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Felt irritated throughout the day. Small things kept triggering me. Might be due to lack of proper rest, but it still felt unfair how quickly my patience disappeared. I need to stop treating sleep like an optional optimization."
+      },
+      {
+        "category": "finance",
+        "text": "Started noting down daily expenses. Awareness itself might help control unnecessary spending, especially because the problem is rarely one big purchase. It is usually five small decisions I barely remember making."
+      },
+      {
+        "category": "other",
+        "text": "Realized I’ve been holding frustration internally instead of expressing or addressing it. The silence feels easier in the moment, but it turns into a background anger that leaks into completely unrelated parts of the day."
+      }
+    ]
+  },
+
+  {
+    "date": "2026-03-18",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Better mood today. Felt more stable and slightly confident. Days like this remind me that progress is not linear. Nothing magical changed overnight, but food, movement, and one decent sleep can make the same problems feel smaller."
+      },
+      {
+        "category": "work",
+        "text": "Improved dashboard performance slightly. Small wins like this keep motivation alive, especially during a week where the bigger search problems still feel unresolved. It was nice to ship something visible instead of only thinking."
+      },
+      {
+        "category": "ideas",
+        "text": "Healthcare AI agent idea is getting clearer. Start with simple risk stratification before scaling complexity, because jumping straight to a full assistant would probably hide the hard parts behind a shiny interface."
+      }
+    ]
+  },
+  {
+    "date": "2026-04-06",
+    "entries": [
+      {
+        "category": "daily log",
+        "text": "Reflecting on the past month, I can see patterns more clearly now. My energy fluctuates but consistency in showing up has improved. Gym is becoming more natural, and food habits are stabilizing slowly."
+      },
+      {
+        "category": "work",
+        "text": "Still figuring out the best approach for similarity search but understanding the problem much better now. Feels like I’m closer to a solid solution, especially after seeing which failures are ranking issues and which are missing context."
+      },
+      {
+        "category": "ideas",
+        "text": "This diary itself could be the foundation of a product. Real, messy, human data is much more valuable than clean synthetic assumptions, because the interesting parts are inconsistent wording, half-formed feelings, and repeated themes."
+      }
+    ]
+  }
+]

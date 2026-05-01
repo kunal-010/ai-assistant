@@ -1,5 +1,8 @@
-import axios, { type AxiosError, type AxiosInstance } from "axios";
-import { refreshTokenApi } from "./auth";
+import axios, {
+	type AxiosError,
+	type AxiosInstance,
+	type InternalAxiosRequestConfig,
+} from "axios";
 
 const DEFAULT_API_BASE_URL = "http://127.0.0.1:8000";
 const ACCESS_TOKEN_KEY = "pd_access_token";
@@ -45,6 +48,15 @@ export type ApiErrorResponse = {
 	message?: string;
 	error_code?: string;
 	details?: unknown;
+};
+
+type RetriableRequestConfig = InternalAxiosRequestConfig & {
+	_retry?: boolean;
+};
+
+type RefreshTokenResponse = {
+	access_token: string;
+	refresh_token: string;
 };
 
 export class ApiClientError extends Error {
@@ -96,6 +108,10 @@ export const toApiClientError = (error: unknown): ApiClientError => {
 	});
 };
 
+const isRefreshRequest = (config: Pick<InternalAxiosRequestConfig, "url">): boolean => {
+	return config.url?.includes("/auth/refresh") ?? false;
+};
+
 export const createApiClient = ({
 	baseURL = import.meta.env.VITE_API_URL ?? DEFAULT_API_BASE_URL,
 	getToken = getAccessToken,
@@ -109,21 +125,45 @@ export const createApiClient = ({
 		},
 	});
 
-	let isRefreshing = false;
-	let failedQueue: {
-		resolve: (token: string) => void;
-		reject: (error: any) => void;
-	}[] = [];
+	const refreshClient = axios.create({
+		baseURL,
+		timeout: 10_000,
+		headers: {
+			"Content-Type": "application/json",
+		},
+	});
 
-	const processQueue = (error: any, token: string | null = null) => {
-		failedQueue.forEach((prom) => {
-			if (error) {
-				prom.reject(error);
-			} else if (token) {
-				prom.resolve(token);
-			}
-		});
-		failedQueue = [];
+	let refreshPromise: Promise<string> | null = null;
+
+	const refreshAccessToken = async (): Promise<string> => {
+		if (refreshPromise) {
+			return refreshPromise;
+		}
+
+		const refreshToken = getRefreshToken();
+		if (!refreshToken) {
+			throw new Error("Missing refresh token");
+		}
+
+		refreshPromise = refreshClient
+			.post<RefreshTokenResponse>("/auth/refresh", {
+				refresh_token: refreshToken,
+			})
+			.then((response) => {
+				const { access_token, refresh_token } = response.data;
+				setAccessToken(access_token);
+				setRefreshToken(refresh_token);
+				return access_token;
+			})
+			.catch((error: unknown) => {
+				clearTokens();
+				throw error;
+			})
+			.finally(() => {
+				refreshPromise = null;
+			});
+
+		return refreshPromise;
 	};
 
 	client.interceptors.request.use((config) => {
@@ -137,47 +177,30 @@ export const createApiClient = ({
 	client.interceptors.response.use(
 		(response) => response,
 		async (error: AxiosError) => {
-			const originalRequest = error.config as any;
+			const originalRequest = error.config as RetriableRequestConfig | undefined;
 
-			if (error.response?.status === 401 && originalRequest && !originalRequest._retry) {
-				if (isRefreshing) {
-					return new Promise((resolve, reject) => {
-						failedQueue.push({ resolve, reject });
-					})
-						.then((token) => {
-							originalRequest.headers.Authorization = `Bearer ${token}`;
-							return client(originalRequest);
-						})
-						.catch((err) => Promise.reject(err));
-				}
-
-				const refreshToken = getRefreshToken();
-				if (!refreshToken) {
+			if (
+				error.response?.status === 401 &&
+				originalRequest &&
+				!originalRequest._retry &&
+				!isRefreshRequest(originalRequest)
+			) {
+				if (!getRefreshToken()) {
 					clearTokens();
 					if (onUnauthorized) onUnauthorized(error);
 					return Promise.reject(error);
 				}
 
 				originalRequest._retry = true;
-				isRefreshing = true;
 
 				try {
-					const response = await refreshTokenApi({ refresh_token: refreshToken });
-
-					const { access_token, refresh_token } = response;
-					setAccessToken(access_token);
-					setRefreshToken(refresh_token);
-
-					processQueue(null, access_token);
-					originalRequest.headers.Authorization = `Bearer ${access_token}`;
+					const accessToken = await refreshAccessToken();
+					originalRequest.headers.Authorization = `Bearer ${accessToken}`;
 					return client(originalRequest);
 				} catch (refreshError) {
-					processQueue(refreshError, null);
 					clearTokens();
 					if (onUnauthorized) onUnauthorized(error);
 					return Promise.reject(refreshError);
-				} finally {
-					isRefreshing = false;
 				}
 			}
 

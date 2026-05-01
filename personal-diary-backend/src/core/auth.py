@@ -1,5 +1,5 @@
 import uuid
-from typing import Optional
+from typing import Annotated
 
 from fastapi import Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -16,14 +16,23 @@ AUTH_EXEMPT_PATHS = {
     "/user/": {"POST"},
     "/user": {"POST"},
 }
-AUTH_EXEMPT_PREFIXES = ("/auth/login", "/auth/refresh", "/docs", "/redoc", "/openapi.json")
+AUTH_EXEMPT_PREFIXES = (
+    "/auth/login",
+    "/auth/refresh",
+    "/docs",
+    "/redoc",
+    "/openapi.json",
+)
+
+TokenDependency = Annotated[str | None, Depends(oauth2_scheme)]
+DbSessionDependency = Annotated[AsyncSession, Depends(get_db)]
 
 
 async def get_current_user_optional(
     request: Request,
-    token: Optional[str] = Depends(oauth2_scheme),
-    db: AsyncSession = Depends(get_db),
-) -> Optional[User]:
+    token: TokenDependency,
+    db: DbSessionDependency,
+) -> User | None:
     user_sub = getattr(request.state, "user_sub", None)
     if user_sub is None and token:
         try:
@@ -47,8 +56,8 @@ async def get_current_user_optional(
 
 async def get_current_user(
     request: Request,
-    token: Optional[str] = Depends(oauth2_scheme),
-    db: AsyncSession = Depends(get_db),
+    token: TokenDependency,
+    db: DbSessionDependency,
 ) -> User:
     user = await get_current_user_optional(request=request, token=token, db=db)
     if user is None:
@@ -61,8 +70,8 @@ async def get_current_user(
 
 async def require_authentication(
     request: Request,
-    token: Optional[str] = Depends(oauth2_scheme),
-    db: AsyncSession = Depends(get_db),
+    token: TokenDependency,
+    db: DbSessionDependency,
 ) -> None:
     path = request.url.path
     method = request.method

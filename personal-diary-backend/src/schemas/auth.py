@@ -10,8 +10,3 @@ class TokenPairResponse(BaseModel):
     refresh_token: str
     token_type: str = "bearer"
     expires_in: int
-
-
-class LogoutResponse(BaseModel):
-    status: str = "success"
-    message: str = "Logged out"

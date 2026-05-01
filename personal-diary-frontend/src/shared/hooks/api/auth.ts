@@ -5,9 +5,7 @@ import {
 } from "@tanstack/react-query";
 import {
 	type LoginRequest,
-	type LogoutResponse,
 	loginApi,
-	logoutApi,
 	type RefreshTokenRequest,
 	refreshTokenApi,
 	type TokenPairResponse,
@@ -31,15 +29,6 @@ export const useRefreshTokenMutation = (
 ): UseMutationResult<TokenPairResponse, ApiClientError, RefreshTokenRequest> => {
 	return useMutation({
 		mutationFn: refreshTokenApi,
-		...options,
-	});
-};
-
-export const useLogoutMutation = (
-	options?: Omit<UseMutationOptions<LogoutResponse, ApiClientError, void>, "mutationFn">,
-): UseMutationResult<LogoutResponse, ApiClientError, void> => {
-	return useMutation({
-		mutationFn: logoutApi,
 		...options,
 	});
 };
